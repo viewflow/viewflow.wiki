@@ -31,4 +31,4 @@ Your product must embed the Viewflow Pro package and not directly access the pri
 
 ## Can I get a refund?
 
-Yes. Let me know the reason and maybe I can help but either way it's not a problem.  Email [prosupport&#64;sidekiq.org](mailto:mikhail%40viewflow.io).
+Yes. Let me know the reason and maybe I can help but either way it's not a problem.  Email [mikhail&#64;viewflow.io](mailto:mikhail%40viewflow.io).
