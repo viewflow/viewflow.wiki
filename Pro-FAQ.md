@@ -11,7 +11,7 @@ Every organization that runs Viewflow Pro for their own benefit must purchase a 
 
 ## What is the buying process?
 
-Click the [Buy Now](http://viewflow.io/#pro) button and put in your info.  Your license will be associated with the email address you use.  I'll generate your download URL and email it to you within 24 hours.
+Click the [Pay Now](http://viewflow.io/#viewflow_pro) button and put in your info.  Your license will be associated with the email address you use.  I'll generate your download URL and email it to you within 24 hours.
 
 You'll receive a confirmation email upon purchase which can be used as an invoice/receipt.
 
