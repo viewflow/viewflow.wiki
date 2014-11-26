@@ -30,5 +30,4 @@ The Embedded license changes this paragraph to read:
 Your product must embed the Viewflow Pro package and not directly access the private Viewflow server when deployed.
 
 ## Can I get a refund?
-
-Yes. Let me know the reason and maybe I can help but either way it's not a problem.  Email [mikhail&#64;viewflow.io](mailto:mikhail%40viewflow.io).
+Can I get a refund? Yes, up to two weeks after purchase. Let me know the reason and maybe I can help but either way it's not a problem.  Email [mikhail&#64;viewflow.io](mailto:mikhail%40viewflow.io).
