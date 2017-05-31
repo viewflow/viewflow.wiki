@@ -4,7 +4,7 @@ You lose access to the pypi server and priority support.  You won't get any more
 
 ## What is the buying process?
 
-Click the [Pay Now](http://viewflow.io/#viewflow_pro) button and put in your info.  Your license will be associated with the email address you use.  I'll generate your download URL and email it to you within 24 hours.
+Click the [Buy](http://viewflow.io/pro/) button and put in your info.  Your license will be associated with the email address you use.  I'll generate your download URL and email it to you within 24 hours.
 
 You'll receive a confirmation email upon purchase which can be used as an invoice/receipt.
 
