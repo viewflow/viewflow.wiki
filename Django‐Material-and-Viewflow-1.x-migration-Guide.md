@@ -25,3 +25,112 @@ should be sufficient to perform the database migration.
 ## Material Modules
 
 The previously undocumented Material Frontend Module model has been removed.
+
+# Code changes
+## settings.py
+
+django-material had been merged into viewflow package. Workflow related things has been moved into `viewflow.workflow` app
+
+```diff
+     "viewflow",
+-    "viewflow.frontend",
+-    "material",
+-    "material.frontend",
++    "viewflow.workflow",
+```
+
+## urls.py
+
+Following the *explicit better than implicit* comandment, frontend magic related to the autodiscover urls
+and applications structure was removed. Instead we introduce Class-based URL configurations. to allow to quicly
+enable pre-buit functionallity and customize any part.
+
+```diff
+ from django.urls import ipath
+-from material.frontend import urls as frontend_urls
++
++from viewflow.contrib.auth import AuthViewset
++from viewflow.urls import Application, Site
++from viewflow.workflow.flow import FlowAppViewset
++
++from helloworld.flows import HelloWorldFlow
++
++site = Site(
++    title="Workflow 101 Demo",
++    viewsets=[
++        FlowAppViewset(HelloWorldFlow, icon="assignment"),
++    ]
++)
+  
+ urlpatterns = [
+-    path(r'', generic.RedirectView.as_view(url='/workflow/', permanent=False)),
+-    path(r'', include(frontend_urls)),
++    path("accounts/", AuthViewset().urls),
++    path("", site.urls),
+ ]
+
+```
+
+## flows.py
+Imprors location was changed
+
+```diff
+-from viewflow import flow, frontend
+-from viewflow.base import this, Flow
+-from viewflow.flow.views import CreateProcessView, UpdateProcessView
++from viewflow import this
++from viewflow.workflow import flow
++from viewflow.workflow.flow.views import CreateProcessView, UpdateProcessView
+```
+
+Flow nodes now accepts functional-based view as input, instaled of classes
+
+```diff
+     start = (
+         flow.Start(
+-            CreateProcessView,
+-            fields=["text"]
++            CreateProcessView.as_view(
++                fields=["text"]
++            )
+         ).Permission(
+             auto_create=True
+         ).Next(this.approve)
+ 
+     approve = (
+         flow.View(
+-            UpdateProcessView,
+-            fields=["approved"]
++            UpdateProcessView.as_view(
++                fields=["approved"]
++            )
+         ).Permission(
+             auto_create=True
+         ).Next(this.check_approve)
+
+```
+
+## models.py
+
+Base workflow model classes now in the different package
+
+```diff
+-from viewflow.models import Process
++from viewflow.workflow.models import Process
+```
+
+## CRUD
+
+Viewset classes are moved into `viewflow.urls` package
+
+```diff
+-from material.frontend.views import ModelViewSet
++from viewflow.urls import ModelViewset
+```
+
+Materail CRUD views now located at `viewflow.views`
+
+```diff
+-from material.frontend import views
++from viewflow import views
+```
