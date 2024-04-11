@@ -72,7 +72,7 @@ enable pre-buit functionallity and customize any part.
 ```
 
 ## flows.py
-Imprors location was changed
+Imports location was changed
 
 ```diff
 -from viewflow import flow, frontend
@@ -109,6 +109,11 @@ Flow nodes now accepts functional-based view as input, instaled of classes
          ).Next(this.check_approve)
 
 ```
+
+### decorators
+
+Viewflow 2.0 no longer requires to use @flow_view/@flow_func decorators on views and functions, those could be safely removed 
+
 
 ## models.py
 
