@@ -6,21 +6,16 @@ This release rolls out a new API that’s not backward compatible but is optimiz
 
 ## Rationale
 
-Initially, django-fsm was designed as an extension of the Django ORM, introducing the custom FSMField. This simple approach was appealing but introduced several limitations for which no satisfactory solutions existed. Persistent issues with methods like .refresh_from_db(), ORM field deferring, and complications with foreign keys were never resolved.
+The initial design of django-fsm had some limitations that were never fully resolved. It was tightly coupled with the Django ORM, which caused issues with features like refreshing the database and deferring fields. Additionally, combining the FSM storage with custom Django fields restricted the use of other fields and third-party packages.
 
-Additionally, combining FSM storage with custom Django fields restricted the use of other Django fields and third-party packages alongside django-fsm.
+Another debate was whether models should be saved to the database as soon as their state changed. Django-fsm didn't provide a clear solution for this, leaving the decision to the developers.
 
-A frequent debate was whether models should be saved to the database as soon as their state changed. By removing this decision from the library, developers are now free to choose the strategy that best fits their project.
+Logging state changes was also challenging and relied heavily on Django's post-save signals. FSM inheritance and attaching multiple FSMs to the same model class were problematic due to the complexities of Django model inheritance.
 
-Challenges such as logging state changes were difficult to manage and relied heavily on Django's post-save signals.
+To address these issues, the viewflow.fsm package was created. It decouples the finite state machine from the Django model, using a composition-over-inheritance design. This means that storing states as foreign keys is no longer a "magic" operation, and integration with APIs like Strawberry GraphQL using django-choices fields is now possible.
 
-FSM inheritance, a highly requested feature, was problematic due to the complexities of Django model inheritance. Also, attaching multiple FSMs to the same model class was not feasible.
+Furthermore, viewflow.fsm enables calling superclass transition methods and allows transitions within transitions, facilitating sequential state changes.
 
-viewflow.fsm addresses these issues by decoupling the finite state machine from the Django model, embracing a composition-over-inheritance design principle. This change means no magic is involved in storing states as foreign keys, and integration with APIs like strawberry GraphQL using django-choices fields is now possible.
-
-Furthermore, viewflow.fsm enables calling superclass transition methods without decorators and allows transitions within transitions, facilitating sequential state changes.
-
-By focusing our efforts on the viewflow package, we aim to deliver updates more swiftly and efficiently, ensuring you have access to the latest features and the best support possible.
 
 ## License change
 
