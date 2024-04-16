@@ -29,9 +29,10 @@ This change in licensing may be a concern for some users who were previously usi
 ### Installation
 Remove the django-fsm package and install django-viewflow instead:
 
-bash
-Copy code
+```bash
 pip install django-viewflow
+```
+
 Adding 'viewflow' to your INSTALLED_APPS is not required.
 
 Change State Field
