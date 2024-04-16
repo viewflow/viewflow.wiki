@@ -26,7 +26,7 @@ By focusing our efforts on the viewflow package, we aim to deliver updates more 
 
 To make the open-source version of Viewflow sustainable, it is distributed under a license similar to that of many other FLOSS (Free/Libre and Open Source Software) packages, such as the GCC runtime library.
 
-Viewflow Open Source is licensed under the AGPL (Affero General Public License), with an additional permission under section 7 of the AGPL. This permission allows users to use the Viewflow library with software under incompatible licenses without breaching the original AGPL v3 requirements, as long as the open-sourced Viewflow source code is not changed or any Viewflow code modifications are shared upon request.
+Viewflow Open Source is licensed under the AGPL (Affero General Public License), with an [additional permission](https://github.com/viewflow/viewflow/blob/main/LICENSE_EXCEPTION) under section 7 of the AGPL. This permission allows users to use the Viewflow library with software under incompatible licenses without breaching the original AGPL v3 requirements, as long as the open-sourced Viewflow source code is not changed or any Viewflow code modifications are shared upon request.
 
 This change in licensing may be a concern for some users who were previously using the BSD-licensed django-fsm. However, the AGPL license with the additional permission aims to strike a balance between maintaining the sustainability of the open-source Viewflow project and allowing compatibility with a wider range of software projects. For users who require more flexibility or commercial support, the Viewflow PRO package is available with a different license.
 
