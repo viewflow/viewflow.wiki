@@ -1,6 +1,6 @@
 # django-fsm to viewflow.fsm Migration Guide
 
-Django-fsm first came out in 2010 and had a big update in 2014, making it incompatible with earlier versions. Now, ten years later, it's been updated to version 3.0 and renamed viewflow.fsm.
+Django-fsm first came out in 2010 and had a big update in 2.0 release at 2014, making it incompatible with earlier versions. Now, ten years later, it's been updated to version 3.0 and renamed viewflow.fsm.
 
 This new version has a different API that doesn't work with the old one but is better suited for today's needs. This guide will help you switch to the new version as easily as possible.
 
