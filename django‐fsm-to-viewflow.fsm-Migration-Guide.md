@@ -1,12 +1,12 @@
 # django-fsm to viewflow.fsm Migration Guide
 
-django-fsm, first released in 2010, underwent its first major backward-incompatible update with version 2.0 in 2014. A decade later, we've leveraged all that experience to take a significant step forward with the release of version 3.0, now rebranded as the viewflow.fsm package.
+Django-fsm first came out in 2010 and had a big update in 2014, making it incompatible with earlier versions. Now, ten years later, it's been updated to version 3.0 and renamed viewflow.fsm.
 
-This release rolls out a new API that’s not backward compatible but is optimized for modern challenges. This guide aims to smooth out the migration process for you as much as possible.
+This new version has a different API that doesn't work with the old one but is better suited for today's needs. This guide will help you switch to the new version as easily as possible.
 
 ## Rationale
 
-The initial design of django-fsm had some limitations that were never fully resolved. It was tightly coupled with the Django ORM, which caused issues with features like refreshing the database and deferring fields. Additionally, combining the FSM storage with custom Django fields restricted the use of other fields and third-party packages.
+The initial design of django-fsm had some limitations that might not be fully resolved. It was tightly coupled with the Django ORM, which caused issues with features like refreshing the database and deferring fields. Additionally, combining the FSM storage with custom Django fields restricted the use of other fields and third-party packages.
 
 Logging state changes was also challenging and relied heavily on Django's post-save signals. FSM inheritance and attaching multiple FSMs to the same model class were problematic due to the complexities of Django model inheritance.
 
@@ -17,7 +17,7 @@ Furthermore, viewflow.fsm enables calling superclass transition methods and allo
 
 ## License change
 
-To make the open-source version of Viewflow sustainable, it is distributed under a license similar to that of many other FLOSS (Free/Libre and Open Source Software) packages, such as the GCC runtime library.
+Transitioning from django-fsm, which is BSD-licensed, to Viewflow might raise concerns due to the different licensing models. To make the open-source version of Viewflow sustainable, it is distributed under a license similar to that of many other FLOSS (Free/Libre and Open Source Software) packages, such as the GCC runtime library.
 
 Viewflow Open Source is licensed under the AGPL (Affero General Public License), with an [additional permission](https://github.com/viewflow/viewflow/blob/main/LICENSE_EXCEPTION) under section 7 of the AGPL. This permission allows users to use the Viewflow library with software under incompatible licenses without breaching the original AGPL v3 requirements, as long as the open-sourced Viewflow source code is not changed or any Viewflow code modifications are shared upon request.
 
