@@ -69,11 +69,11 @@ class Flow:
     def __init__(self, object):
         self.object = object
 
-    @state.setter
+    @state.setter()
     def _set_object_state(self, value):
         self.object.state = value
 
-    @state.getter
+    @state.getter()
     def _get_object_state(self):
         return self.object.state
 
