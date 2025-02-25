@@ -115,6 +115,24 @@ def approve(request, object_pk):
         'form': form
     })
 ```
+Migrations
+If you need to drop django_fsm from your project requirements you alos need toupdate your migrations by replacing the specialized FSMField with a regular CharField (max_length=50). 
+
+```diff
+@@ class Migration(models.Migration):
+    operations = [
+        migrations.CreateModel(
+            fields=[
+-                ("state", django_fsm.FSMField(
++                ("state", models.CharField(
++                   max_length=50,
+                    default='NEW',
+                    choices=[('NEW', 'New'), ('APPROVED', 'Approved')]
+                ))
+           ]
+         )
+    ]
+```
 
 ### Conclusion
 
